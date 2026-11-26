@@ -1,0 +1,51 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and generated package files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test and coverage outputs
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and database wallets
+*.key
+*.pem
+*.p12
+*.pfx
+*.sso
+.oci/
+wallet/
+Wallet_*/
+
+# Logs, temporary files and database exports
+*.log
+logs/
+*.tmp
+*.bak
+*.dmp
+
+# Local editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
