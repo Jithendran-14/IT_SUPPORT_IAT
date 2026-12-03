@@ -512,7 +512,7 @@ Stored rows: 0
 
 If the table already exists, the script leaves it unchanged and displays its row count.
 
-The table contains:
+The table contains
 
 | Column | Purpose |
 | --- | --- |
