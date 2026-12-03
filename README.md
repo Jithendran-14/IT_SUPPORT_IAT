@@ -161,7 +161,6 @@ Install or obtain access to:
 6. An Oracle administrative connection for creating the application user.
 7. Access to the internal Oracle package registry for installing IAT SDKs.
 
-For the optional database container setup, install Docker Desktop with Linux container support.
 
 Allow sufficient memory and disk space for Oracle, the Python environment, Ollama and both downloaded models. The application has been exercised using CPU inference; a GPU is optional. CPU responses can take several minutes.
 
@@ -379,45 +378,6 @@ The production adapter in `local_embeddings.py` also checks vector dimensions an
 
 If a compatible local Oracle instance already provides `FREEPDB1` on port 1521, reuse it and proceed to user creation.
 
-Otherwise, one optional installation route is Oracle Database Free in Docker. Oracle documents this container approach in its [local database setup guide](https://docs.oracle.com/en/database/oracle/agent-memory/26.6/guide/run-locally.html).
-
-The following example creates a separate container and persistent volume. Use it only when port 1521 is available:
-
-```powershell
-docker pull container-registry.oracle.com/database/free:latest-lite
-docker volume create it-support-oracle-data
-
-$adminSecret = Read-Host "Choose the Oracle administrator password" -AsSecureString
-$env:ORACLE_PWD = [System.Net.NetworkCredential]::new("", $adminSecret).Password
-
-docker run -d `
-    --name it-support-oracle `
-    -p 127.0.0.1:1521:1521 `
-    -e ORACLE_PWD `
-    -v it-support-oracle-data:/opt/oracle/oradata `
-    container-registry.oracle.com/database/free:latest-lite
-
-Remove-Variable adminSecret
-Remove-Item Env:ORACLE_PWD
-```
-
-Wait for database initialization:
-
-```powershell
-docker logs -f it-support-oracle
-```
-
-Continue after the log reports that the database is ready. Press Ctrl+C to stop following logs; this leaves the container running.
-
-The `latest-lite` image follows Oracle's current release and is not a pinned copy of the original development database.
-
-To restart this container on a later day:
-
-```powershell
-docker start it-support-oracle
-```
-
-If using another Oracle installation method, start that instance using its own service/container controls.
 
 ## 6. Create the application database user
 
@@ -428,13 +388,6 @@ Using a local SQL*Plus installation:
 ```powershell
 sqlplus system@//localhost:1521/FREEPDB1
 ```
-
-For the optional Docker container:
-
-```powershell
-docker exec -it it-support-oracle sqlplus system@FREEPDB1
-```
-
 Enter the administrator password when prompted.
 
 Confirm the container:
